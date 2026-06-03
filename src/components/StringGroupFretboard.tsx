@@ -109,10 +109,8 @@ export default function StringGroupFretboard({
               opacity={0.85}
             />
           ))}
-          {/* フレット番号 */}
-          {[3, 5, 7, 9, 12, 15, 17]
-            .filter((f) => f <= NUM_FRETS)
-            .map((f) => (
+          {/* フレット番号（表示範囲のすべて） */}
+          {Array.from({ length: NUM_FRETS }, (_, i) => i + 1).map((f) => (
               <text
                 key={f}
                 x={padX + fretWidth * (f - 0.5)}
